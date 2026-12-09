@@ -225,3 +225,10 @@ def estimate(flat: Flat):
         "price_m2": price_m2,
         "price_eur": price_m2 * flat.surface_m2,
     }
+
+@app.get("/health", summary="Health check")
+def health():
+    """
+    Answer at once, without reading the data or the model: the website calls it every minute.
+    """
+    return {"status": "ok"}
